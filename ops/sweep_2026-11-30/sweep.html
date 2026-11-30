@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<title>One list: the big sweep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column, each decision a sheet with its verdict strip at the foot */
+:root{
+ --paper:#f6f7f9; --sheet:#ffffff; --ink:#1b2430; --muted:#5b6676; --rule:#d9dee6;
+ --accent:#2a6fb0; --accentbg:#e3eef9; --call:#8a5a00; --callbg:#f8ecd2; --cut:#a8323a; --cutbg:#f9e3e4; --ok:#1f7a4d; --okbg:#dcf1e5;
+ --serif:"Libre Baskerville",Georgia,"Times New Roman",serif;
+ --sans:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --paper:#11161d; --sheet:#18202a; --ink:#e4e9f0; --muted:#9aa6b6; --rule:#2c3644;
+ --accent:#7fb4e8; --accentbg:#1c2f45; --call:#f0c26b; --callbg:#3d2f12; --cut:#ff8a90; --cutbg:#45212a; --ok:#6fd3a0; --okbg:#173a2a; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --paper:#11161d; --sheet:#18202a; --ink:#e4e9f0; --muted:#9aa6b6; --rule:#2c3644;
+ --accent:#7fb4e8; --accentbg:#1c2f45; --call:#f0c26b; --callbg:#3d2f12; --cut:#ff8a90; --cutbg:#45212a; --ok:#6fd3a0; --okbg:#173a2a; color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;
+ padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-family:var(--serif);font-size:1.9rem;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-family:var(--serif);font-size:1.3rem;line-height:1.3;margin:0;text-wrap:balance}
+h3{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:600}
+p{margin:0}
+.lede{display:flex;flex-direction:column;gap:10px;color:var(--muted)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:10px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:.9rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.bar strong{font-variant-numeric:tabular-nums}
+.status{color:var(--muted)}
+.part{display:flex;flex-direction:column;gap:6px;padding-top:12px}
+.part p{color:var(--muted)}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0;scroll-margin-top:64px}
+.head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tag{font-size:.75rem;font-weight:600;letter-spacing:.04em;padding:2px 9px;border-radius:99px;font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--accentbg);color:var(--accent)}
+.tag.call{background:var(--callbg);color:var(--call)} .tag.change{background:var(--cutbg);color:var(--cut)} .tag.settled{background:var(--okbg);color:var(--ok)}
+.ctx{color:var(--muted);font-size:.95rem}
+.said{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.said li{font-family:var(--serif);font-style:italic;font-size:.95rem}
+.rows{display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;margin:0}
+.rows dt{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:3px}
+.rows dd{margin:0;font-family:var(--serif);min-width:0}
+@media (max-width:480px){.rows{grid-template-columns:1fr}.rows dd{margin-bottom:6px}}
+ol.items{margin:0;padding-left:2.4em;display:flex;flex-direction:column;gap:8px;font-family:var(--serif)}
+ol.items li::marker{font-family:var(--sans);font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9em}
+.verdict{border-top:1px dashed var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choices label{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--rule);border-radius:12px;padding:8px 12px;cursor:pointer;font-size:.95rem}
+.choices input{accent-color:var(--accent);margin-top:4px}
+.choices label:has(input:checked){border-color:var(--accent);color:var(--accent);font-weight:600}
+.choices label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+textarea{width:100%;box-sizing:border-box;min-height:56px;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;resize:vertical}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.saved{font-size:.8rem;color:var(--muted);min-height:1.2em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="wrap">
+ <header class="lede">
+  <h1>One list: the big sweep</h1>
+  <p>Every open item I could find in 6 places, so the list can be trusted from today. Most cards are groups: pick Go on all, and put any numbers you disagree with in the note.</p><p>Nothing changes until you press done and tell me in chat. Where a line says (my reading), it is my guess from the docs.</p>
+ </header>
+ <div class="bar"><span><strong id="done">0</strong> of <strong id="total">0</strong> decided</span><span class="status" id="status">Connecting…</span></div>
+ <main id="list" class="wrap" style="gap:24px"></main>
+</div>
+<script id="spec" type="application/json">{"title": "One list: the big sweep", "description": "Every open to-do found across Notion, handoff docs, Master_Project_Status, Reina's queue and the calendar, sorted once.", "collection": "picks", "intro": ["Every open item I could find in 6 places, so the list can be trusted from today. Most cards are groups: pick Go on all, and put any numbers you disagree with in the note.", "Nothing changes until you press done and tell me in chat. Where a line says (my reading), it is my guess from the docs."], "sections": [{"title": "The system", "sub": "How the one list works from now on.", "cards": [{"id": "1", "title": "One list, everything else points to it", "rows": [["Now", "To-dos live in Notion, 14 handoff docs, Master_Project_Status, Reina's queue and your calendar. The brief reads 11 Notion rows."], ["Change", "Notion Project Rebirth is the only to-do list. Docs, handoffs and memory keep detail and link to a row. Every open row has an Area, one next step, and a date or a status. Waiting rows get Waiting on and Check on, and come back into Needs you on that day."], ["Why", "If it is not a row, nothing checks it."]], "options": [["go", "Go"], ["keep", "Keep as is"], ["change", "Change it (say how)"]], "tag": "1"}, {"id": "2", "title": "The rhythm", "rows": [["Now", "One brief at 6:00. Mac sources fail when the Mac sleeps."], ["Change", "6:00 brief from cloud sources only, with a health line at the bottom (open rows, rows without a next step, stale rows, inboxes swept). 8:00 Mac pass: WhatsApp, Reina's notes, copy requests, then one short message. Friday 07:00 review, 20 minutes: every open row gets keep, next step, drop or a date. A row untouched for 14 days goes to the Friday pile."], ["Why", "The daily look keeps it fresh. The Friday look is what makes it safe to trust."]], "options": [["go", "Go"], ["keep", "Keep as is"], ["change", "Change it (say how)"]], "tag": "2"}, {"id": "3", "title": "Company, tax and legal items have no Area", "context": "AHU, NIB, the coaching contract and materai have nowhere to sit today.", "options": [["admin", "a. Add an Area called Admin. Example: \"AHU module access, then NIB\" sits in Admin, and Receive USD stays in Money, waiting on it."], ["money", "b. Put them under Money. Example: \"AHU module access, then NIB\" sits in Money, next to Receive USD, the thing it unblocks."]], "tag": "3"}]}, {"title": "Rows already on the list", "sub": "Their next step is out of date.", "cards": [{"id": "4-9", "title": "Update these rows", "items": ["AI music for videos: the research is done (licence check, 3 Nov). Next step becomes: install ACE-Step 1.5 on the gaming PC (Music_Gen_Handoff, step 3).", "Receive USD: Waiting on the AHU fix. Check on 2 Dec.", "Surrey lawyer for Koko: rename to \"Retain Julia Hung for Genio\". Next step: Papi emails Julia his details, or Andy pays by e-transfer. Waiting on the retainer. Check on 1 Dec.", "Book sales page, and Fix the payment button: Waiting on the NIB. They come back when the AHU row closes.", "LinkedIn articles: Waiting on ACC, so Blocked instead of Not started.", "Decide whether to send the Kin 30 Nov session for ACC review: merge in the 5 Nov note \"ask the mentor which parts of the ICF structure the next recording must show\"."], "options": [["go", "Go on all"], ["except", "Go, except the numbers in my note"], ["no", "Not now"]], "start": 4, "tag": "4 to 9"}]}, {"title": "Found in docs, not on the list", "sub": "New rows, by Area. Each gets a next step and a source link.", "cards": [{"id": "10-14", "title": "Book", "items": ["Chapter 3 epoch 7: approve the prep-writing catalogue and make your picks, then Claude drafts (Tone_Development_Handoff). Epoch 6 is still unscored.", "Alpha booklet: Introduction to Chapter 3 in readers' hands, plus an article slice from Chapter 3 (Book_Alpha_Handoff).", "Case study test: run the 20-case test, or go straight to chapter work (Case_Study_Handoff, waiting on you).", "Calibration log: add your 4 Nov night words and the 2 epoch 6 comments, word for word (Claude can start).", "Prep-writing skill, once the catalogue is approved (Claude can start)."], "options": [["go", "Go on all"], ["except", "Go, except the numbers in my note"], ["no", "Not now"]], "start": 10, "tag": "10 to 14"}, {"id": "15-16", "title": "Credential", "items": ["Register and pay for the ACC exam (about US$180) once a recording passes.", "Anki ACC deck redo (your sidebar chat \"Anki ACC test deck redo\", and 2 old board rows)."], "options": [["go", "Go on all"], ["except", "Go, except the numbers in my note"], ["no", "Not now"]], "start": 15, "tag": "15 to 16"}, {"id": "17-20", "title": "Clients and people", "items": ["Sri: the follow-up was due around 21 Oct (keep it up herself or renew, the completion form with the referral question).", "Wayan: book the follow-up session to explore the new label from 5 Nov.", "Wayan: share the 5 Nov Fathom recording with him.", "Asep follow-up, his deadline is December (an all-day calendar event on 1 Dec, my reading: a client or lead)."], "options": [["go", "Go on all"], ["except", "Go, except the numbers in my note"], ["no", "Not now"]], "start": 17, "tag": "17 to 20"}, {"id": "21-29", "title": "Reach and brand", "items": ["Toastmasters: pick the next speech (Pathways project, time limit, date).", "Browser posting agent for new articles (12 Oct, marked in progress in another thread, status unknown).", "Publish the article backlog (5 Oct said 2 waiting, status unknown).", "LinkedIn address: switch on the Cloudflare redirect, then change the URL on LinkedIn (B2_LinkedIn_Handoff, step 3).", "LinkedIn company page: write the About text, change the type to Privately held after AHU.", "WhatsApp group: name, description and icon (rollout A5).", "cal.com: event wording and reminders (rollout A6).", "Gmail signature from the logo kit.", "Retire Linktree once the start-here page is live."], "options": [["go", "Go on all"], ["except", "Go, except the numbers in my note"], ["no", "Not now"]], "start": 21, "tag": "21 to 29"}, {"id": "30-35", "title": "Website, with Reina", "items": ["CR-004: consent banner and call-back form wording (copy requests, open since 25 Nov).", "Backend step 6: delete the old functions, your go, due after 30 Nov.", "Site release with the CR-003 testimonials, your go, after 1 Dec.", "Netlify stays as the way back until 25 Dec, then retire it.", "Ads stack (Phase 8a): Reina is building it. Track it as one row.", "Website warnings from 2 Nov, highest value first (my reading: Reina's refactor may have covered them, she confirms)."], "options": [["go", "Go on all"], ["except", "Go, except the numbers in my note"], ["no", "Not now"]], "start": 30, "tag": "30 to 35"}, {"id": "36-37", "title": "Agents", "items": ["WhatsApp MCP acceptance with you: steps 2, 5 to 7, 9 and 10 (Tools/WhatsApp/Acceptance_Handoff.md).", "Give Reina a Notion connection so she adds and ticks rows herself."], "options": [["go", "Go on all"], ["except", "Go, except the numbers in my note"], ["no", "Not now"]], "start": 36, "tag": "36 to 37"}, {"id": "38-42", "title": "Company, tax and legal", "items": ["AHU: get the Perseroan Perorangan module back, then change the KBLI to 2025 and add book publishing (58110), then the NIB at OSS. Waiting on ticket 261124123325288. Check on 2 Dec.", "Coaching contract: legal review (org-sponsor confidentiality, governing law).", "Materai on kwitansi: confirm with an accountant.", "KSWP case P0028181306: the result was due 21 Oct (my reading: may be closed).", "Inbox clean-up: unsubscribe Gamma and Sentry, turn off Fathom recap emails, decide on Viber Out."], "options": [["go", "Go on all"], ["except", "Go, except the numbers in my note"], ["no", "Not now"]], "start": 38, "tag": "38 to 42"}, {"id": "43-45", "title": "Habits and you", "items": ["Post-it on the mirror (5 Nov session). First step: buy post-its.", "Screen Time: compare your weekly hours with your guess of 20 to 25.", "Japanese version of coachwibawa.com (far backlog, Side project)."], "options": [["go", "Go on all"], ["except", "Go, except the numbers in my note"], ["no", "Not now"]], "start": 43, "tag": "43 to 45"}]}, {"title": "Close out", "sub": "Finished, or old enough to drop.", "cards": [{"id": "46-49", "title": "Mark these done in their docs", "items": ["Facebook \"Page not found\" link: fixed by the B1 links, live 23 Nov, checked 25 Nov.", "Phase out project docs: 23 stale docs left the project on 16 Nov.", "Save the corrected extract-fathom card and the brain source 56 note (2 Nov, my reading: done since).", "Old open decisions in Master_Project_Status: Sri's enrollment details, 6C hexagon assets, GROW's fate. Drop unless you want one back."], "options": [["go", "Go on all"], ["except", "Go, except the numbers in my note"], ["no", "Not now"]], "start": 46, "tag": "46 to 49"}]}, {"title": "Your older board", "sub": "36 open rows from January to August with no Area. Grouped by my reading.", "cards": [{"id": "50-54", "title": "Pomodoro buckets: keep as Habits (never in Today's 3)", "items": ["Write", "Reel", "Reach out", "Meeting", "Editing"], "options": [["go", "Go on all"], ["except", "Go, except the numbers in my note"], ["no", "Not now"]], "start": 50, "tag": "50 to 54"}, {"id": "55-66", "title": "Might still be live: keep, with this Area", "items": ["Security test before putting ads (Website, fits the ads stack now)", "About page, connect with me (Website)", "/contact, make it more visible (Website)", "Twitter share button, and share on Twitter for articles and results (Website, merged)", "More clear distinction between price tiers, diving analogy (Website)", "ai email for bricked leads (Clients)", "Proposal Marketing, marked In progress (Reach)", "Speech, essence of book (Reach, joins Toastmasters)", "turn 3 2 1 into podcast (Reach)", "Reddit scouting (Reach)", "more videos (Video)", "5 Laws, web of what goes wrong (Book)"], "options": [["go", "Go on all"], ["except", "Go, except the numbers in my note"], ["no", "Not now"]], "start": 55, "tag": "55 to 66"}, {"id": "67-81", "title": "Look finished or dead: drop", "items": ["More human examples, shit machine", "put testimony (CR-003 did this)", "Notion template", "Epic 2, Products and Humanization", "Zod, Example json", "less wait on analyzing", "github pipeline (verify), fail the test", "Code review, pr template", "Question rework", "feli onboarding, pt, proposal", "See all types of hexagons", "new 6C confirm, amelia?", "Gemini make, Effort is my friend", "SGTCIY", "Two rows with no name, from July"], "options": [["go", "Go on all"], ["except", "Go, except the numbers in my note"], ["no", "Not now"]], "start": 67, "tag": "67 to 81"}]}, {"title": "Lighter project", "sub": "Finished handoffs move to the repo archive, then leave the project. Nothing is lost.", "cards": [{"id": "82-94", "title": "Archive these docs", "items": ["Graphify_Handoff (closed 24 Nov)", "Morning_Base_Handoff (built)", "Sprint_Todos_Handoff (its items are rows now)", "Rules_Refactor_Handoff (closed 17 Nov)", "Profile_Update_Job (replaced by Brand_Rollout_Plan)", "L3_Link_Fix_Brief (B1 live 23 Nov)", "CLAUDE_CODE_START (B0 done)", "Setsu_to_Reina_2026-11-01 (Reina reads the Mac copy)", "Book_Writing_Handoff (retired rules)", "Brain_Function_Handoff (my reading: the brain is live)", "Brain_Mining_Handoff (my reading: the brain is live)", "Company_Docs_and_Tax_Handoff, the older one (the night addendum is newer, my reading: merge the two first)", "Master_Project_Status (its to-dos become rows, its history stays in the archive)"], "options": [["go", "Go on all"], ["except", "Go, except the numbers in my note"], ["no", "Not now"]], "start": 82, "tag": "82 to 94"}]}]}</script>
+<script>
+const SPEC = JSON.parse(document.getElementById('spec').textContent);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const list = document.getElementById('list');
+const CARDS = [];
+for (const s of SPEC.sections){
+  const sec = document.createElement('section'); sec.className = 'part';
+  sec.innerHTML = `<h2>${esc(s.title)}</h2>` + (s.sub ? `<p>${esc(s.sub)}</p>` : '');
+  list.appendChild(sec);
+  for (const c of s.cards){
+    CARDS.push(c);
+    const id = String(c.id);
+    const el = document.createElement('article'); el.className = 'card'; el.id = 'd-' + id;
+    let b = `<div class="head"><span class="tag ${esc(c.kind||'')}">${esc(c.tag)}</span><h2>${esc(c.title)}</h2></div>`;
+    if (c.context) b += `<p class="ctx">${esc(c.context)}</p>`;
+    if (c.rows && c.rows.length) b += `<dl class="rows">${c.rows.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+    if (c.items && c.items.length) b += `<ol class="items" start="${c.start}">${c.items.map(t => `<li>${esc(t)}</li>`).join('')}</ol>`;
+    if (c.said && c.said.length) b += `<div><h3>What you said</h3><ul class="said">${c.said.map(w => `<li>“${esc(w)}”</li>`).join('')}</ul></div>`;
+    b += `<div class="verdict"><h3>Your call</h3><div class="choices" role="radiogroup" aria-label="${esc(c.title)}">${c.options.map(([v,l]) => `<label><input type="radio" name="v-${id}" id="v-${id}-${esc(v)}" value="${esc(v)}"> <span>${esc(l)}</span></label>`).join('')}</div>
+      <textarea id="why-${id}" aria-label="Note for ${esc(c.title)}" placeholder="${esc(c.placeholder || 'Note (optional)')}"></textarea><p class="saved" id="saved-${id}"></p></div>`;
+    el.innerHTML = b; list.appendChild(el);
+  }
+}
+document.getElementById('total').textContent = CARDS.length;
+const state = {};
+function count(){ document.getElementById('done').textContent = Object.values(state).filter(s => s && s.call).length; }
+(async () => {
+  const st = document.getElementById('status');
+  let db = null;
+  try { db = await claude.use('db'); } catch (e) {}
+  if (!db){ st.textContent = 'Saving is unavailable in this view. Open the page signed in to claude.ai.'; return; }
+  const col = SPEC.collection || 'picks';
+  const timer = setTimeout(() => { st.textContent = 'Still loading your picks…'; }, 10000);
+  db.collection(col).onSnapshot(snap => {
+    clearTimeout(timer); st.textContent = 'Picks save as you go.';
+    for (const d of snap.docs){ const v = d.data(); state[d.id] = v;
+      const r = document.getElementById(`v-${d.id}-${v.call}`); if (r && !r.checked) r.checked = true;
+      const t = document.getElementById('why-' + d.id); if (t && document.activeElement !== t && v.why !== undefined) t.value = v.why; }
+    count();
+  }, err => { clearTimeout(timer); st.textContent = 'Could not load saved picks. Reload the page to try again.'; });
+  const busy = {}, again = {};
+  async function save(id){
+    if (busy[id]){ again[id] = true; return; }
+    busy[id] = true;
+    const call = (document.querySelector(`input[name="v-${id}"]:checked`) || {}).value || '';
+    const why = document.getElementById('why-' + id).value;
+    const msg = document.getElementById('saved-' + id);
+    try { await db.doc(col + '/' + id).set({call, why, at: new Date().toISOString()}); msg.textContent = 'Saved.'; state[id] = {call, why}; count(); }
+    catch (e){ msg.textContent = 'Not saved. ' + (e && e.message ? e.message : 'Try again.'); }
+    finally { busy[id] = false; if (again[id]){ again[id] = false; save(id); } }
+  }
+  for (const c of CARDS){
+    const id = String(c.id);
+    document.querySelectorAll(`input[name="v-${id}"]`).forEach(r => r.addEventListener('change', () => save(id)));
+    let t; document.getElementById('why-' + id).addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => save(id), 800); });
+  }
+})();
+</script>
