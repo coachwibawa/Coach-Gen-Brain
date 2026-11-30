@@ -23,7 +23,9 @@ brief.json (every key required, use [] or null when empty):
   },
   "needs_you": [{"title": "...", "line": "..."}],          at most 5
   "money":     [{"who": "...", "amount": "Rp 1.500.000", "line": "..."}],
-  "today3":    [{"title": "...", "next": "...", "claude": true}],   at most 3
+  "today3":    [{"title": "...", "next": "...", "claude": true, "shown": 2}],   at most 3
+                 "shown" is optional: briefs this row was in before today.
+                 0 renders a "New" tag, 1 or more renders "Shown N times".
   "new_calls": [{"title": "...", "when": "..."}],
   "wins":  {"done": ["..."], "week": 5},
   "brain": {"healthy": true, "failed": ["..."]},
@@ -160,6 +162,14 @@ def numbered(rows):
     ) + "</ol>"
 
 
+def shown_tag(k):
+    if k is None:
+        return ""
+    k = int(k)
+    word = "New" if k == 0 else f"Shown {k} time{'s' if k != 1 else ''}"
+    return f'<div class="tag">{word}</div>'
+
+
 def render(b):
     n = 0
     numbers = []
@@ -208,7 +218,8 @@ def render(b):
         (take("today's 3: " + x["title"]),
          '<div class="title">{}</div><div class="sub">{}</div>{}'.format(
              e(x["title"]), e(x.get("next", "")),
-             '<div class="tag">Claude can start</div>' if x.get("claude") else ""))
+             ('<div class="tag">Claude can start</div>' if x.get("claude") else "")
+             + shown_tag(x.get("shown"))))
         for x in b["today3"]]))
 
     # 6 New calls
