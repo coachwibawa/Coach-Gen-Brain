@@ -58,13 +58,7 @@ Keys and caps are in the renderer docstring. Empty means `[]` or `null`. The ren
 6. **new_calls:** Fathom calls from step 5 whose url is not in `known_urls`. `when` = day and time.
 7. **wins:** `done` = rows with `Done on` since the last brief. `week` = rows with `Done on` this week (Monday on).
 8. **brain:** `healthy: true` when every check is ok. Otherwise `failed` = one plain line per failed check with its detail, and one line per source that did not answer.
-9. **health** (the list line, renders at the top of the System section). From the step 2 rows:
-   - `open`: open rows with an Area.
-   - `no_next`: open rows, Habits left out, with an empty Next step.
-   - `stale`: open rows, Habits left out, whose `Updated on` (or created date when empty) is more than 14 days ago. A Blocked row whose `Check on` is still ahead is not stale: it is waiting on purpose.
-   - `no_area`: open rows with no Area.
-   All at 0 renders "On top". Do not fix these rows here. The Friday review does.
-10. **week:** Fridays only. Monday to Friday, `closes` = rows with that `Done on` date. Every other day `null`.
+9. **week:** Fridays only. Monday to Friday, `closes` = rows with that `Done on` date. Every other day `null`.
 
 **Voice (Setsu, from the /morning skill):** observe and hand over. Never command, apologize, pad, review, narrate the process, or reproach. No em dashes, no en dashes, no semicolons, no emojis, simple words. The renderer refuses a brief that breaks these, so fix the text and run it again.
 

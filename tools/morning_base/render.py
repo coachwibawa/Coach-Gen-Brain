@@ -29,12 +29,8 @@ brief.json (every key required, use [] or null when empty):
   "new_calls": [{"title": "...", "when": "..."}],
   "wins":  {"done": ["..."], "week": 5},
   "brain": {"healthy": true, "failed": ["..."]},
-  "week":  [{"day": "Mon", "closes": 3}, ...] or null,
-  "health": {"open": 40, "no_next": 0, "stale": 2, "no_area": 0}   optional
+  "week":  [{"day": "Mon", "closes": 3}, ...] or null
 }
-"health" is the list health line (added 30 Nov 2026). It renders at the top of
-the last section, now called System, above the brain checks. All three counts
-at 0 reads as "On top".
 
 Checks (the page is not written if one fails): unknown or missing keys, caps
 above, any em dash, en dash, semicolon or emoji in visible text.
@@ -52,7 +48,7 @@ FONTS = HERE / "fonts"
 
 KEYS = ["date", "day", "headline", "today", "needs_you", "money", "today3",
         "new_calls", "wins", "brain", "week"]
-OPTIONAL = ["health"]
+OPTIONAL = []
 CAPS = {"needs_you": 5, "today3": 3}
 CLEAR = "Clear."
 EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿️‍]")
@@ -244,17 +240,8 @@ def render(b):
         e(w.get("week", 0)), e(b["day"]))
     s_wins = section("Wins", body)
 
-    # 8 System: list health, then the brain
+    # 8 System: the brain checks
     body = ""
-    h = b.get("health")
-    if h:
-        o, nn, st, na = (int(h.get(k, 0)) for k in ("open", "no_next", "stale", "no_area"))
-        if nn == 0 and st == 0 and na == 0:
-            body += f'<p class="ok">On top. List: {o} open, every one with a next step, none stale.</p>'
-        else:
-            gaps = [t for t, k in ((f"{nn} without a next step", nn), (f"{st} stale", st),
-                                   (f"{na} without an Area", na)) if k]
-            body += f'<p>List: {o} open, ' + ", ".join(e(g) for g in gaps) + '. Friday review picks these up.</p>'
     br = b["brain"] or {}
     if br.get("healthy"):
         body += '<p class="ok">Brain healthy.</p>'

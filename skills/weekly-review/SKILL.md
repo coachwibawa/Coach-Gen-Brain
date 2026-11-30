@@ -57,4 +57,4 @@ A card he left blank stays in next Friday's pile. Ask about it once, in one line
 2. Never delete a row. Drop means Status `Dropped`.
 3. His fields (`Priority`, dates, Pomodoro fields, `Epic`) are his. Change them only when his note says so.
 4. No em dashes, no semicolons, no emojis, simple words, short numbered lines.
-5. If he skips a Friday, the next Morning Base shows the health line as it is. Never nag.
+5. If he skips a Friday, never nag.
