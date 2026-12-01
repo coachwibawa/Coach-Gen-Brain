@@ -1,0 +1,151 @@
+{
+ "title": "First ads: your 7 calls and the path (2 Dec 2026)",
+ "description": "Everything from today to the first ad, built around the WhatsApp group as a main CRM.",
+ "collection": "picks",
+ "intro": [
+  "Your call, 2 Dec 2026: Inside The Introvert | Coach Gen is one of your main CRMs, and you want a lot of people in it. 52 members today.",
+  "Cards 1 to 7 are yours. No pick from me. Every option has an example and a reason.",
+  "Cards 8 to 51 are go-on-all cards. Write the numbers you want changed in the note.",
+  "Daily budget and the most you would pay per new member: tell me in chat. They stay out of docs."
+ ],
+ "sections": [
+  {
+   "title": "Your calls",
+   "sub": "These shape everything below.",
+   "cards": [
+    {"id": "1", "kind": "call", "title": "Which ad runs first?",
+     "rows": [
+      ["a. Join the circle, opens WhatsApp", "Example: your 20-second video, \"I'll speak up next time.\", button \"Send WhatsApp message\". Why: needs no website work, so it can run first."],
+      ["b. Join the circle and the 6C Diagnostic, side by side", "Example: 2 ad sets, one opens WhatsApp, one opens the 6C page. Why: shows which door pulls more people, but waits for the website stack and the 6C page fixes."],
+      ["c. A free 5-day challenge in the group", "Example: \"Finish one small thing in 5 days. Starts Monday 4 January.\" Why: a real start date gives people a reason to join now, but needs 5 messages and your time that week."],
+      ["d. Boost a Reel first, then the join ad to its viewers", "Example: week 1, boost one Reel. Week 2, the join ad goes to the people who watched. Why: a warmer audience, but joins start a week later."],
+      ["e. A join page on the website", "Example: the ad opens coachwibawa.com/join, which has one button, \"Join the WhatsApp circle\". Why: people see your page before WhatsApp, but it waits for the website stack."]
+     ],
+     "options": [["a", "a"], ["b", "b"], ["c", "c"], ["d", "d"], ["e", "e"]],
+     "placeholder": "Note (optional)"},
+    {"id": "2", "kind": "call", "title": "When does the first ad run?",
+     "rows": [
+      ["a. As soon as the path is done", "Example: around mid-December. Why: the group grows about 3 weeks sooner."],
+      ["b. The first week of January", "Example: Monday 4 January 2027. Why: \"keep trying, but never finish\" meets New Year promises, and US data shows ad prices drop after Christmas."]
+     ],
+     "options": [["a", "a"], ["b", "b"]],
+     "placeholder": "Note (optional)"},
+    {"id": "3", "kind": "call", "title": "When does the group become a WhatsApp Community?",
+     "context": "One group holds 1,024 people. A Community holds 2,000 across its groups.",
+     "rows": [
+      ["a. Before the first ad", "Example: new people land in a quiet Announcements group where only you post, and today's group becomes the Talk group inside it. Why: quiet by default suits introverts, and the ad link never changes during the test."],
+      ["b. At about 800 members", "Example: one group, as today, then a Community when it nears the cap. Why: joining stays one simple step, and the 52 members see no change yet."]
+     ],
+     "options": [["a", "a"], ["b", "b"]],
+     "placeholder": "Note (optional)"},
+    {"id": "4", "kind": "call", "title": "Ad language?",
+     "rows": [
+      ["a. English only", "Example: \"I'll speak up next time.\" Why: matches your Instagram, the group and the site."],
+      ["b. English plus one Indonesian line", "Example: add \"Untuk kamu yang selalu mulai, tapi nggak pernah selesai.\" Why: warmer for people who read English slowly, and this line is already approved."],
+      ["c. One English ad and one Indonesian ad", "Example: the same video, English captions in one, Indonesian in the other. Why: the numbers decide, but each version gets half the budget."]
+     ],
+     "options": [["a", "a"], ["b", "b"], ["c", "c"]],
+     "placeholder": "Note (optional)"},
+    {"id": "5", "kind": "call", "title": "Does the form-test gate also hold back an ad that only opens WhatsApp?",
+     "rows": [
+      ["a. Yes", "Example: the ad runs after Reina's ads stack and your test day. Why: it keeps your gate exactly as you set it."],
+      ["b. No, it holds back website ads only", "Example: the WhatsApp ad runs once the group and the Meta setup are done. Why: a WhatsApp ad sends nobody to a form."]
+     ],
+     "options": [["a", "a"], ["b", "b"]],
+     "placeholder": "Note (optional)"},
+    {"id": "6", "kind": "call", "title": "How long is the first test?",
+     "rows": [
+      ["a. 7 days", "Example: 4 to 10 January. Why: WhatsApp's own guide says to run an ad at least 7 days."],
+      ["b. 14 days", "Example: 4 to 17 January. Why: twice as many joins to read before you decide."]
+     ],
+     "options": [["a", "a"], ["b", "b"]],
+     "placeholder": "Note (optional)"},
+    {"id": "7", "kind": "call", "title": "Member target and date?",
+     "rows": [
+      ["a. 200 by 31 January 2027", "Example: about 5 new members a day from 4 January."],
+      ["b. 500 by 28 February 2027", "Example: about 8 new members a day from 4 January."],
+      ["c. 1,000 (one full group) by 31 March 2027", "Example: about 11 new members a day from 4 January."]
+     ],
+     "options": [["a", "a"], ["b", "b"], ["c", "c"]],
+     "placeholder": "Note (optional)"}
+   ]
+  },
+  {
+   "title": "Settled",
+   "sub": "Obvious calls, logged. Go on all, or name the numbers to change.",
+   "cards": [
+    {"id": "8-27", "kind": "group", "title": "Obvious calls",
+     "items": [
+      "Meta only (Instagram and Facebook). LinkedIn waits for the ACC.",
+      "Title line on every ad: Introvert's Coach & Author (your 1 Dec brand decision). 12_ADS rule 2 gets a CORRECTION line.",
+      "No ACC, CPC or \"certified\" in ads. Proof is your own numbers only: about 250 coaching hours, 5 countries, 3 languages.",
+      "No testimonials in ads. Blue family. Real photos of you only.",
+      "\"Opens WhatsApp\" means the ad opens a chat with you, not the group. The auto reply gives the group link. That chat is your first DM and gives the CRM a chat id.",
+      "A website ad lands only on a page already in the new brand. Today /start-here, /assessment and /book are still old brand.",
+      "A group has one invite link, so joins are counted by a different first message per WhatsApp ad, a UTM tag per website ad, and a daily member count from today.",
+      "No Meta Pixel for the first test. Umami counts website ads.",
+      "Audience: Indonesia, ages 21 to 50, broad. Instagram and Facebook Feed, Reels and Stories.",
+      "WhatsApp ads aim for conversations, website ads for link clicks. No edits for 7 days unless Meta rejects an ad.",
+      "Until cal.com is live, free calls are booked in chat. No ad and no reply gives a price first.",
+      "The +65 number runs the ad, because it owns the group.",
+      "Instagram gets a 2nd link, \"Join the WhatsApp circle\". The Facebook Page gets a WhatsApp button.",
+      "Join requests on (admins approve), checked morning and evening. Hyder and Kin Ng stay admins.",
+      "The welcome goes out once a day for that day's joiners. Every new member gets one DM within a day: Setsu drafts, you send.",
+      "The MCP only reads and drafts. You press send. No bulk sending, to protect the number that owns the group.",
+      "CRM ladder: Member, Talked, then your Intake, Triage, Submarine, Coaching. New fields: Source, Joined on, Door, WA JID.",
+      "8 weekly ideas approved before the first ad, each ending with an easy reply prompt (\"Reply 1 or 2\").",
+      "Main number: cost per new member (joins minus leaves). Setsu flags the next home at 900 members in a group.",
+      "Meta ad receipts go into the Business Expenses Ledger."
+     ],
+     "options": [["go", "Go on all"], ["except", "Go, except the numbers in my note"]],
+     "placeholder": "Numbers to change, and how"}
+   ]
+  },
+  {
+   "title": "Proposed wording",
+   "sub": "Your voice, simple words. Wording for the other ad forms comes after your picks.",
+   "cards": [
+    {"id": "28-36", "kind": "group", "title": "Wording for the group and the first ads",
+     "items": [
+      "Group description: \"For introverts who keep trying, but never finish. One idea from me each week. Read quietly, or ask me anything. coachwibawa.com. One rule: be kind, no selling.\"",
+      "House rules, pinned: \"Be kind. No selling, and no links to your own business. See spam or a scam? Tell an admin and it gets removed. Reading quietly is fine, you never have to post. I keep a simple list of members so I can reply to you. Want off it? Message me. Coach Gen\"",
+      "Heads-up to the 52 members, sent only on your go: \"A heads-up: soon, more people will join this group. Same weekly idea, same one rule, and reading quietly is still fine. If it ever feels too busy, tell me. Coach Gen\"",
+      "DM to each new member: \"Hi [name], welcome to Inside The Introvert. Before I share anything, may I ask 2 things? What made you join now, and what have you already tried? Coach Gen\"",
+      "Auto reply in chats from the ad: \"For introverts who keep trying, but never finish. Thanks for messaging me. Here is the group: coachwibawa.com/whatsapp. If you have a minute, may I ask 2 things? What made you message me now, and what have you already tried? Coach Gen\"",
+      "Quick reply for a call: \"Would a free 5-minute call help? Tell me 2 times that work for you this week. Coach Gen\"",
+      "Ad 1, video. Text: \"I'll speak up next time.\" For introverts who keep trying, but never finish. Join the WhatsApp circle. Headline on the video: For introverts who keep trying, but never finish. Button: Send WhatsApp message.",
+      "Ad 2, photo. Text: \"Monday again. This time I'll stick to it.\" If you keep trying, but never finish, this is why. Join the WhatsApp circle. Same headline and button as ad 1.",
+      "Video script, 15 to 25 seconds: one self-talk line, then \"If you keep trying, but never finish, this is why. Every time you fail to make change, you succeed at staying who you are. I'm Genison, an introvert and a coach. Each week I share one idea in a WhatsApp group for introverts. Join the WhatsApp circle.\""
+     ],
+     "options": [["go", "Go on all"], ["except", "Go, except the numbers in my note"]],
+     "placeholder": "Numbers to change, and how"}
+   ]
+  },
+  {
+   "title": "Path to the first ad",
+   "sub": "In order. Owner first. Website steps only run if a website ad is picked in card 1, or if card 5 is a.",
+   "cards": [
+    {"id": "37-51", "kind": "group", "title": "The path",
+     "items": [
+      "Setsu: start the daily member count today (52 on 2 Dec).",
+      "Setsu, in WhatsApp Web: set the description, pin the rules, turn on join requests, send the heads-up. One go from you.",
+      "Gen: ask Hyder and Kin Ng to stay admins and approve joins.",
+      "Gen: send the invite link to Reina. Reina points coachwibawa.com/whatsapp at it. Setsu checks it live.",
+      "Reina: a read-only member list in the WhatsApp MCP, with chat ids and join dates.",
+      "Setsu: add the CRM stages and fields, load the 52 members, and add a group check to the 8:00 Morning Base. Your go.",
+      "Setsu: draft 8 weekly ideas from the brain. You approve.",
+      "Gen, on your phone: the +65 number on WhatsApp Business, with profile, auto reply, quick replies and labels. Setsu sends all the text in one message.",
+      "Gen and Setsu: Meta Business portfolio \"Coach Gen\". Setsu clicks, you do the logins and codes. Link the Page, @coachgenofficial and the +65 WhatsApp.",
+      "Gen: the ad account (rupiah, Jakarta time) and the payment method.",
+      "Gen: the Instagram 2nd link. Setsu: the Facebook WhatsApp button.",
+      "Setsu writes 3 video scripts. Gen records each twice and picks 1 or 2 real photos. Setsu edits, makes the 9:16, 4:5 and 1:1 versions, runs the 12_ADS checklist. You approve.",
+      "Website ads only: CR-004, your Umami sign-up, CR-006 (6C page fixes), Reina's release, your form test and the security test.",
+      "Setsu: build the campaign as a draft in Ads Manager and show you a one-screen summary. You say go, Setsu publishes.",
+      "During the test: one line a day in Morning Base (spend, chats, joins, leaves, replies). Last day: a one-page read with 3 options for what comes next."
+     ],
+     "options": [["go", "Go on all"], ["except", "Go, except the numbers in my note"]],
+     "placeholder": "Numbers to change, and how"}
+   ]
+  }
+ ]
+}
