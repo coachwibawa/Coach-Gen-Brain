@@ -13,7 +13,8 @@ Commands:
   prepare DRAFT --output OUT --dir DIR
                                  fill the 20 templates with one draft, ready to run
   run DIR [--model M]            run them in parallel through the Anthropic API (key: CG_CHECK_API_KEY)
-                                 (needs ANTHROPIC_API_KEY). Writes DIR/<code>.json
+                                 (needs ANTHROPIC_API_KEY). Writes DIR/<code>.json, each with its token
+                                 usage, and DIR/usage.json with the totals
   batch MANIFEST --dir DIR [--only R1.7,R1.19]
                                  one prompt per rule carrying many drafts (calibration, gates).
                                  MANIFEST is JSON: [{"id", "output", "draft" (path)}]
@@ -28,7 +29,7 @@ the JSON it returns as DIR/<code>.json, then calls collect.
 Verdict of the draft: FAIL if the lint has a break or any checker fails, else PASS.
 Tier 2 is never checked here.
 """
-import argparse, concurrent.futures, hashlib, json, os, re, sys, urllib.request
+import argparse, concurrent.futures, hashlib, json, os, re, sys, urllib.error, urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -50,6 +51,9 @@ RULE_OUTPUT = {"article": "article", "letter": "letter", "chapter": "chapter", "
                "key-moments": "key moments", "case-study": "case study",
                "key moments": "key moments", "case study": "case study"}
 OUT_OF_SCOPE = {"verdict": "pass", "breaks": [], "note": "out of scope: the rule does not apply to this output"}
+# run (16 Dec 2026): room for the model's thinking plus the JSON answer, and the token counts logged per call.
+RUN_MAX_TOKENS = 3000
+USAGE_KEYS = ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
 
 
 def in_scope(rule, output):
@@ -205,19 +209,47 @@ def cmd_run(a):
 
     def one(p):
         code = p.name.split(".prompt")[0]
-        body = json.dumps({"model": a.model, "max_tokens": 800, "temperature": 0,
+        # No temperature (16 Dec 2026): Sonnet 5.5 answers a non-default temperature with a 400, and from
+        # API version 2026-10-21 every model does. max_tokens 3000: Sonnet 5.5 thinks by default and the
+        # thinking counts against max_tokens, so 800 could run out before the JSON answer.
+        body = json.dumps({"model": a.model, "max_tokens": RUN_MAX_TOKENS,
                            "messages": [{"role": "user", "content": p.read_text(encoding="utf-8")}]}).encode()
         req = urllib.request.Request(os.environ.get("ANTHROPIC_BASE_URL", "https://api.anthropic.com") + "/v1/messages", body,
                                      {"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
-        with urllib.request.urlopen(req, timeout=180) as r:
-            raw = "".join(c.get("text", "") for c in json.load(r)["content"])
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                resp = json.load(r)
+        except urllib.error.HTTPError as e:
+            # One refused call no longer stops the whole run: its file says why, and collect reports it as unreadable.
+            v = {"rule": code, "verdict": "error", "breaks": [], "raw": e.read().decode("utf-8", "replace")[:300],
+                 "note": f"API answered HTTP {e.code}", "usage": dict.fromkeys(USAGE_KEYS, 0)}
+            (d / f"{code}.json").write_text(json.dumps(v, ensure_ascii=False, indent=1), encoding="utf-8")
+            return code, v["verdict"], v["usage"]
+        # Thinking blocks come first and carry no text: read only the text blocks.
+        raw = "".join(c.get("text", "") for c in resp.get("content", []) if c.get("type") == "text")
+        stop = resp.get("stop_reason")
         v = parse_verdict(raw, code)
+        if stop == "refusal":
+            v.update(verdict="error", note="the model declined to answer (stop_reason refusal)")
+        elif stop == "max_tokens" and v["verdict"] == "error":
+            v["note"] = f"stopped at max_tokens ({RUN_MAX_TOKENS}) before the answer was complete"
+        v["stop_reason"] = stop
+        v["usage"] = {k: (resp.get("usage") or {}).get(k) or 0 for k in USAGE_KEYS}
         (d / f"{code}.json").write_text(json.dumps(v, ensure_ascii=False, indent=1), encoding="utf-8")
-        return code, v["verdict"]
+        return code, v["verdict"], v["usage"]
 
+    per_rule = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=20) as ex:
-        for code, verdict in ex.map(one, prompts):
-            print(f"  {code}: {verdict}")
+        for code, verdict, used in ex.map(one, prompts):
+            per_rule[code] = used
+            print(f"  {code}: {verdict}  ({used['input_tokens']} in, {used['output_tokens']} out)")
+    # Usage log (16 Dec 2026): what this run cost in tokens, per rule and in total, beside the answers.
+    total = {k: sum(u[k] for u in per_rule.values()) for k in USAGE_KEYS}
+    (d / "usage.json").write_text(json.dumps({"model": a.model, "calls": len(per_rule), **total, "per_rule": per_rule},
+                                             indent=1), encoding="utf-8")
+    print(f"usage: {len(per_rule)} calls, {total['input_tokens']} input and {total['output_tokens']} output tokens"
+          f" (cache read {total['cache_read_input_tokens']}, cache write {total['cache_creation_input_tokens']})."
+          f" Saved to {d / 'usage.json'}")
 
 
 BATCH_HEAD = """You check several drafts against ONE rule from Coach Gen's writing rulebook. Check nothing else. Other checkers cover the other rules, the marks and the spelling.

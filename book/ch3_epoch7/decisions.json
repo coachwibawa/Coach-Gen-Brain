@@ -1,0 +1,599 @@
+{
+ "title": "Chapter 3 epoch 7: your calls and your score",
+ "description": "The end-note questions, your comment, the 168-hour source, the built details, the course questions and the scorecard of Chapter 3 epoch 7, as taps.",
+ "search": "A review page for marking up a book chapter draft. The reader taps one choice on each numbered card, can add a note, and picks save as they go. Cards cover end-note questions, proposed wording changes, built details to strike, how each section feels, and a six-trait scorecard. Also called a markup form or review checklist.",
+ "collection": "picks",
+ "intro": [
+  "Your markup of Chapter 3 epoch 7 is the one thing holding the alpha reader booklet. This page turns the end note, the course box and the scorecard into taps. Picks save as you go.",
+  "Cards 1 to 17 need no reading. Cards 18 to 31 are for while and after you read the chapter in the doc \"5 Laws Manuscript, Chapter 3 (Law 1) Epoch 7\" in your Drive.",
+  "Cards 1 to 3 and 18 to 31 are your calls, with no pick from me. Cards 4 to 6 are changes I propose. Items 7 to 17 are the built details, to strike any."
+ ],
+ "sections": [
+  {
+   "title": "The three end-note questions",
+   "sub": "From the end of the doc. Each option shows the words as they would read.",
+   "cards": [
+    {
+     "id": "1",
+     "kind": "call",
+     "title": "The tense of the zero line",
+     "context": "Question 1. The paragraph around your tally note is in the past tense.",
+     "rows": [
+      [
+       "Now",
+       "Then one day he was sick and scored a zero, one zero became a week of them, and so begins the pattern he's so familiar with."
+      ]
+     ],
+     "options": [
+      [
+       "keep",
+       "Keep yours: \"and so begins\""
+      ],
+      [
+       "past",
+       "Match the tense: \"and so began\""
+      ]
+     ]
+    },
+    {
+     "id": "2",
+     "kind": "call",
+     "title": "\"The pattern\" before the patterns",
+     "context": "Question 2. His three patterns are only named four paragraphs later.",
+     "options": [
+      [
+       "keep",
+       "Keep: \"the pattern he's so familiar with\""
+      ],
+      [
+       "slide",
+       "Swap: \"the slide he knew so well\""
+      ]
+     ]
+    },
+    {
+     "id": "3",
+     "kind": "call",
+     "title": "The first column of Figure 3.2",
+     "context": "Question 3. David's record names his columns Business Ventures, Craft & Skill, Financial Security, Relationships, and Play & Recreation. The first column holds his main business, his consulting work and the career switch.",
+     "options": [
+      [
+       "business",
+       "Business. As now, one short word like the others."
+      ],
+      [
+       "ventures",
+       "Business ventures. His own record's words."
+      ],
+      [
+       "work",
+       "Work. One word that also holds the career switch."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Your comment in the doc",
+   "sub": "On 1 Dec you wrote: \"change to active. this can be a rule tbh. what tier rule?\"",
+   "cards": [
+    {
+     "id": "4",
+     "kind": "change",
+     "title": "Make the star line active",
+     "rows": [
+      [
+       "Now",
+       "His own business got a star, the mark for what matters most. The career switch got a cross, and so did the old project."
+      ],
+      [
+       "Change",
+       "He gave his own business a star, the mark for what matters most. He crossed out the career switch, and the old project too."
+      ],
+      [
+       "Why",
+       "Your comment. The second sentence hides David the same way, so it changes too (my reading)."
+      ]
+     ],
+     "options": [
+      [
+       "go",
+       "Go"
+      ],
+      [
+       "keep",
+       "Keep as is"
+      ],
+      [
+       "change",
+       "Change it (say how)"
+      ]
+     ]
+    },
+    {
+     "id": "5",
+     "kind": "change",
+     "title": "Your tier question: it is already Tier 1",
+     "context": "Tier 1 is core craft: a break fails the draft. Rule R1.3, Links are real, already holds it. The checker let \"got a star\" through, because \"got\" is not a textbook passive.",
+     "rows": [
+      [
+       "Now",
+       "Every sentence has an owner. No passive that hides who did it."
+      ],
+      [
+       "Change",
+       "Add: \"Got\" counts too. \"His business got a star\" hides who gave it."
+      ],
+      [
+       "Why",
+       "So the checker catches this kind of line next time."
+      ]
+     ],
+     "options": [
+      [
+       "go",
+       "Go: I test it on your test set, then store it"
+      ],
+      [
+       "keep",
+       "Keep as is"
+      ],
+      [
+       "change",
+       "Change it (say how)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The 168-hour project",
+   "sub": "I found the source. It is not the Huberman Lab episode.",
+   "cards": [
+    {
+     "id": "6",
+     "kind": "change",
+     "title": "Match the 168-hour line to its source",
+     "context": "Masters of Scale, \"Could this be the future of K-12 education?, with Joe Liemandt\", 22 Oct 2025. He says the first workshop is a vision board, then the 168-hour project.",
+     "rows": [
+      [
+       "Now",
+       "You draw a picture of the person you want to be, then you track every hour of one week, all 168 of them."
+      ],
+      [
+       "Change",
+       "You make a vision board of the person you want to be, then you track every hour of one week, all 168 of them."
+      ],
+      [
+       "Why",
+       "His words: \"you do a vision board\". The Notes page cites the episode."
+      ]
+     ],
+     "options": [
+      [
+       "go",
+       "Go"
+      ],
+      [
+       "keep",
+       "Keep as is"
+      ],
+      [
+       "change",
+       "Change it (say how)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Built details",
+   "sub": "Words I built around your records, from the end note. Strike any.",
+   "cards": [
+    {
+     "id": "7-17",
+     "kind": "change",
+     "title": "Keep the built details?",
+     "items": [
+      "\"He had always thought his problem was having too few options.\" From the workbook line, which was built.",
+      "\"in that same session\": the page and the trip sit in Session 1, because both lines come from Session 1.",
+      "\"because of an old belief\": his games belief was said on 6 Jul, placed as the reason he almost crossed out the trip.",
+      "\"Before the marks, nothing had ever outranked anything else, so on the days play won, a zero cost him nothing he had chosen. No wonder he felt so little.\" My bridge.",
+      "\"each one felt like progress on the day it began\" and \"Each of his three patterns was a way of never choosing anything else.\" My narration.",
+      "\"Behind the word, I usually find a week like David's.\" Your observation, built from your list of words.",
+      "Michael: \"his parents were paying for his sessions, worried that his grades weren't good enough\". From his card and your words of 22 Oct.",
+      "Bayu: \"the founder\" for his top boss, and \"kept his drawer shut for years\" for \"always planned to leave but never set a date\".",
+      "The drawer: \"They told themselves it was unrealistic, or something for later.\"",
+      "\"The clock writes that hour down as work.\" My line.",
+      "Kept from epoch 6: the graduate, and the three \"Some recognise\" lines after Figure 3.1."
+     ],
+     "options": [
+      [
+       "all",
+       "Keep all 11"
+      ],
+      [
+       "except",
+       "Keep all, except the numbers in my note"
+      ]
+     ],
+     "placeholder": "Numbers to strike, if any"
+    }
+   ]
+  },
+  {
+   "title": "As you read: the course box",
+   "sub": "The feeling I aimed for in each section. One tap per section.",
+   "cards": [
+    {
+     "id": "18",
+     "kind": "call",
+     "title": "Opening, David",
+     "context": "Meant to feel warm and curious. Does it?",
+     "options": [
+      [
+       "yes",
+       "Yes"
+      ],
+      [
+       "partly",
+       "Partly"
+      ],
+      [
+       "no",
+       "No"
+      ]
+     ],
+     "placeholder": "Where it missed, if anywhere"
+    },
+    {
+     "id": "19",
+     "kind": "call",
+     "title": "The Better Bush",
+     "context": "Meant to feel curious and a little playful. Does it?",
+     "options": [
+      [
+       "yes",
+       "Yes"
+      ],
+      [
+       "partly",
+       "Partly"
+      ],
+      [
+       "no",
+       "No"
+      ]
+     ],
+     "placeholder": "Where it missed, if anywhere"
+    },
+    {
+     "id": "20",
+     "kind": "call",
+     "title": "Who Picked the Road?",
+     "context": "Meant to feel warm, so nobody reads as blamed. Does it?",
+     "options": [
+      [
+       "yes",
+       "Yes"
+      ],
+      [
+       "partly",
+       "Partly"
+      ],
+      [
+       "no",
+       "No"
+      ]
+     ],
+     "placeholder": "Where it missed, if anywhere"
+    },
+    {
+     "id": "21",
+     "kind": "call",
+     "title": "Lazy or Incompetent?",
+     "context": "Meant to feel sure, with one blunt line. Does it?",
+     "options": [
+      [
+       "yes",
+       "Yes"
+      ],
+      [
+       "partly",
+       "Partly"
+      ],
+      [
+       "no",
+       "No"
+      ]
+     ],
+     "placeholder": "Where it missed, if anywhere"
+    },
+    {
+     "id": "22",
+     "kind": "call",
+     "title": "Isn't It Just Courage?",
+     "context": "Meant to feel sure, then warm. Does it?",
+     "options": [
+      [
+       "yes",
+       "Yes"
+      ],
+      [
+       "partly",
+       "Partly"
+      ],
+      [
+       "no",
+       "No"
+      ]
+     ],
+     "placeholder": "Where it missed, if anywhere"
+    },
+    {
+     "id": "23",
+     "kind": "call",
+     "title": "The Energy Audit",
+     "context": "Meant to feel warm and practical. Does it?",
+     "options": [
+      [
+       "yes",
+       "Yes"
+      ],
+      [
+       "partly",
+       "Partly"
+      ],
+      [
+       "no",
+       "No"
+      ]
+     ],
+     "placeholder": "Where it missed, if anywhere"
+    },
+    {
+     "id": "24",
+     "kind": "call",
+     "title": "A Direction You Can Change",
+     "context": "Meant to feel sure and light. Does it?",
+     "options": [
+      [
+       "yes",
+       "Yes"
+      ],
+      [
+       "partly",
+       "Partly"
+      ],
+      [
+       "no",
+       "No"
+      ]
+     ],
+     "placeholder": "Where it missed, if anywhere"
+    }
+   ]
+  },
+  {
+   "title": "After you read: your score",
+   "sub": "Scale: Chapter 3 epoch 2 was a 5.5, Chapter 2 epoch 3 an 8, and the Clear and Dweck passages you marked are the 10s. I work out the overall: the average, never more than the weakest trait plus 2.",
+   "cards": [
+    {
+     "id": "25",
+     "kind": "call",
+     "title": "The one idea",
+     "context": "10: one thought the whole chapter delivers.",
+     "options": [
+      [
+       "5",
+       "5 or less"
+      ],
+      [
+       "6",
+       "6"
+      ],
+      [
+       "7",
+       "7"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "9",
+       "9"
+      ],
+      [
+       "10",
+       "10"
+      ]
+     ],
+     "placeholder": "Note (optional), or a half point like 7.5"
+    },
+    {
+     "id": "26",
+     "kind": "call",
+     "title": "Build",
+     "context": "10: every section adds a layer, and nothing restarts.",
+     "options": [
+      [
+       "5",
+       "5 or less"
+      ],
+      [
+       "6",
+       "6"
+      ],
+      [
+       "7",
+       "7"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "9",
+       "9"
+      ],
+      [
+       "10",
+       "10"
+      ]
+     ],
+     "placeholder": "Note (optional), or a half point like 7.5"
+    },
+    {
+     "id": "27",
+     "kind": "call",
+     "title": "Paragraph craft",
+     "context": "10: any paragraph could pass for a bestseller.",
+     "options": [
+      [
+       "5",
+       "5 or less"
+      ],
+      [
+       "6",
+       "6"
+      ],
+      [
+       "7",
+       "7"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "9",
+       "9"
+      ],
+      [
+       "10",
+       "10"
+      ]
+     ],
+     "placeholder": "Note (optional), or a half point like 7.5"
+    },
+    {
+     "id": "28",
+     "kind": "call",
+     "title": "Voice",
+     "context": "10: it sounds like you, in simple words.",
+     "options": [
+      [
+       "5",
+       "5 or less"
+      ],
+      [
+       "6",
+       "6"
+      ],
+      [
+       "7",
+       "7"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "9",
+       "9"
+      ],
+      [
+       "10",
+       "10"
+      ]
+     ],
+     "placeholder": "Note (optional), or a half point like 7.5"
+    },
+    {
+     "id": "29",
+     "kind": "call",
+     "title": "Proof",
+     "context": "10: real stories and research, placed like Clear and Dweck.",
+     "options": [
+      [
+       "5",
+       "5 or less"
+      ],
+      [
+       "6",
+       "6"
+      ],
+      [
+       "7",
+       "7"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "9",
+       "9"
+      ],
+      [
+       "10",
+       "10"
+      ]
+     ],
+     "placeholder": "Note (optional), or a half point like 7.5"
+    },
+    {
+     "id": "30",
+     "kind": "call",
+     "title": "Reader pull",
+     "context": "10: the reader sees their own life and wants the next chapter.",
+     "options": [
+      [
+       "5",
+       "5 or less"
+      ],
+      [
+       "6",
+       "6"
+      ],
+      [
+       "7",
+       "7"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "9",
+       "9"
+      ],
+      [
+       "10",
+       "10"
+      ]
+     ],
+     "placeholder": "Note (optional), or a half point like 7.5"
+    },
+    {
+     "id": "31",
+     "kind": "call",
+     "title": "Three lines in your words",
+     "context": "The chapter in one sentence. The one line you would send a friend. Where you stopped, skimmed or re-read.",
+     "options": [
+      [
+       "written",
+       "Written in the note"
+      ],
+      [
+       "later",
+       "Later"
+      ]
+     ],
+     "placeholder": "1. The chapter in one sentence. 2. The line for a friend. 3. Where you stopped."
+    }
+   ]
+  }
+ ]
+}
