@@ -1,0 +1,49 @@
+name: Self-tests
+
+# Runs the brain's own self-tests on every pull request and every push to main
+# (added 16 Dec 2026). Standard library only, offline, about 10 seconds.
+# They never touch the brain database, the rules table or the real test runs:
+#   tests/rules/test_check_scope.py   scoped Tier 1 rules in tools/cg_check.py
+#   tests/rules/test_fold.py          the whole fold path of tools/cg_fold.py, in a throwaway copy
+#   tests/rules/run_lint_on_testset.py  tools/cg_lint.py on Gen's test set and the broken sample
+#   tools/morning_base/render.py      renders the sample brief
+# A red run means one of these tools no longer does what its last approved version did.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - "tools/**"
+      - "tests/**"
+      - "rules/**"
+      - ".github/workflows/selftest.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: selftest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  selftest:
+    name: Self-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Every script compiles
+        run: python -m compileall -q tools tests
+      - name: Scoped rules (cg_check)
+        run: python tests/rules/test_check_scope.py
+      - name: Fold path (cg_fold)
+        run: python tests/rules/test_fold.py
+      - name: Lint on the test set (cg_lint)
+        run: python tests/rules/run_lint_on_testset.py
+      - name: Morning Base renders the sample brief
+        run: python tools/morning_base/render.py tools/morning_base/brief.sample.json "$RUNNER_TEMP/morning_base_sample.html"
