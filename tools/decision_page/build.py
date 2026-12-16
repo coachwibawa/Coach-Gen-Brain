@@ -5,7 +5,8 @@ picks saved to the artifact's db (collection named in the spec).
 Usage: python3 tools/decision_page/build.py SPEC.json OUT.html
 
 Spec (JSON):
-  title, description, intro: [paragraphs], collection
+  title, description, search? (the claude:search meta, falls back to description),
+  intro: [paragraphs], collection
   sections: [{title, sub, cards: [card]}]
   card: {id, title, kind?, context?, said?: [his words],
          rows?: [[label, text]], items?: [text], start?: first item number,
@@ -65,6 +66,8 @@ intro = "".join(f"<p>{e(p)}</p>" for p in spec["intro"])
 
 page = f'''<!DOCTYPE html>
 <title>{e(spec["title"])}</title>
+<meta name="claude:search" content="{e(spec.get("search") or spec.get("description", ""))}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;500;600&display=swap">
